@@ -4,8 +4,9 @@ A web app for working out Delta-O, the Racah parameter B, and beta for octahedra
 metal centers from observed UV-Vis band positions (only considers Laporte-forbidden,
 spin-allowed transitions)
 
-Tanabe-Sugano data comes from the CAMMAG spreadsheets at
-[UWI Mona](http://wwwchem.uwimona.edu.jm/courses/Tanabe-Sugano/TSspread.html).
+Tanabe-Sugano data comes from the
+[CAMMAG](http://wwwchem.uwimona.edu.jm/courses/Tanabe-Sugano/TSspread.html) spreadsheets
+(University of the West Indies, Mona).
 
 ## Features
 
@@ -14,7 +15,7 @@ Tanabe-Sugano data comes from the CAMMAG spreadsheets at
 - Interactive Tanabe-Sugano diagram with adjustable fitting controls
 - Estimates Delta-O, Racah parameter B, and nephelauxetic ratio beta from input peaks
 - Tests different possible peak assignments and warns when results are uncertain
-- Export results as CSV, copy to clipboard, or print
+- Download the diagram as a PNG image
 - Runs directly in the browser with no installation or setup required
 
 ## Limitations
