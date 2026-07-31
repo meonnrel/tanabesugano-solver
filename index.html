@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanabe-Sugano Solver</title>
+    <meta name="description" content="Fit UV-Vis band positions to Tanabe-Sugano diagrams for octahedral d2-d8 transition metal centres and recover Delta-O, B, and beta.">
+    <meta name="author" content="@meonnrel">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/diagram.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Header Navbar -->
+        <header class="navbar">
+            <div class="brand-text">
+                <h1>Tanabe&ndash;Sugano Solver</h1>
+                <p>Δo, B and β from your UV-Vis peaks &mdash; octahedral d²&ndash;d⁸</p>
+            </div>
+            <div class="nav-actions">
+                <a href="https://github.com/meonnrel" target="_blank" rel="noopener" class="btn-icon" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="main-grid">
+
+            <!-- Left Panel -->
+            <section class="panel-card left-panel">
+
+                <div class="form-group">
+                    <label for="configSelect">Configuration</label>
+                    <select id="configSelect" class="input-control">
+                        <option value="2">d² (e.g. V³⁺)</option>
+                        <option value="3">d³ (e.g. Cr³⁺)</option>
+                        <option value="4">d⁴ (e.g. Cr²⁺, Mn³⁺)</option>
+                        <option value="5">d⁵ (e.g. Mn²⁺, Fe³⁺)</option>
+                        <option value="6">d⁶ (e.g. Fe²⁺, Co³⁺)</option>
+                        <option value="7">d⁷ (e.g. Co²⁺)</option>
+                        <option value="8">d⁸ (e.g. Ni²⁺)</option>
+                    </select>
+                </div>
+
+                <div class="form-group spin-branch-group" id="spinBranchGroup">
+                    <label>Spin state</label>
+                    <div class="radio-row" id="spinBranchRadios">
+                        <label class="radio-pill"><input type="radio" name="spinBranch" value="high" checked> High spin</label>
+                        <label class="radio-pill"><input type="radio" name="spinBranch" value="low"> Low spin</label>
+                        <label class="radio-pill"><input type="radio" name="spinBranch" value="auto"> Auto</label>
+                    </div>
+                </div>
+
+                <div id="configNote" class="info-box" hidden></div>
+
+                <div class="form-group">
+                    <label for="ionSelect">Metal ion (optional, for β)</label>
+                    <select id="ionSelect" class="input-control">
+                        <option value="">&mdash; none &mdash;</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Observed bands</label>
+                    <div class="bands-list" id="bandsList"></div>
+                    <button type="button" class="btn-secondary btn-add-band" id="btnAddBand">
+                        <i class="fas fa-plus"></i> Add band
+                    </button>
+                </div>
+
+                <div class="form-group known-b-group" id="knownBGroup" hidden>
+                    <label for="knownBInput">Known B (cm⁻¹) &mdash; needed when there are fewer peaks than bands</label>
+                    <input type="number" id="knownBInput" class="input-control" placeholder="e.g. 700" min="1" step="1">
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="btn-primary" id="btnSolve">
+                        <i class="fas fa-bolt"></i> Solve
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Panel -->
+            <section class="panel-card right-panel">
+
+                <div class="chart-toolbar">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showForbidden"> show spin-forbidden curves
+                    </label>
+                </div>
+
+                <div class="chart-container" id="chartContainer"></div>
+
+                <div class="sliders-block">
+                    <div class="slider-mode-row">
+                        <span class="slider-mode-label">Mode:</span>
+                        <label class="radio-pill small"><input type="radio" name="sliderMode" value="fit" checked> Fit</label>
+                        <label class="radio-pill small"><input type="radio" name="sliderMode" value="explore"> Explore</label>
+                    </div>
+                    <div class="slider-row">
+                        <label for="xSlider">Δo/B</label>
+                        <input type="range" id="xSlider" min="0" max="100" step="0.1" value="0">
+                        <span class="slider-value" id="xSliderValue">&mdash;</span>
+                    </div>
+                    <div class="slider-row">
+                        <label for="bSlider">B (cm⁻¹)</label>
+                        <input type="range" id="bSlider" min="200" max="1500" step="1" value="700">
+                        <span class="slider-value" id="bSliderValue">&mdash;</span>
+                    </div>
+                </div>
+
+                <div class="results-panel" id="resultsPanel">
+                    <div class="empty-state">
+                        <p>Enter your observed band positions and click Solve.</p>
+                    </div>
+                </div>
+
+                <div class="export-btns results-export-btns">
+                    <button type="button" class="btn-export" id="btnExportCsv"><i class="fas fa-file-csv"></i> CSV</button>
+                    <button type="button" class="btn-export" id="btnCopyClipboard"><i class="fas fa-copy"></i> Copy</button>
+                    <button type="button" class="btn-export" id="btnPrint"><i class="fas fa-print"></i> Print</button>
+                </div>
+
+                <div class="footnotes" id="footnotes"></div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>coded by <a href="https://www.instagram.com/meonnrel/" target="_blank" rel="noopener">@meonnrel</a></p>
+        </footer>
+
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
