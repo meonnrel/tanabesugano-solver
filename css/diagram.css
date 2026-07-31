@@ -212,6 +212,11 @@
     color: var(--text-muted);
 }
 
+/* Case-sensitive notation (units like "cm⁻¹", Greek beta whose uppercase form
+   Β is visually identical to Latin B) must not follow the surrounding label's
+   uppercase styling — used inside both .form-group and .result-cell labels. */
+.sym { text-transform: none; }
+
 .result-cell .result-value {
     font-size: 1.05rem;
     font-weight: 700;

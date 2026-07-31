@@ -340,7 +340,7 @@ function renderResults() {
     parts.push(resultCell('B (least-squares)', report.B != null ? `${formatCm1(report.B)} cm⁻¹` : 'n/a (single band)'));
     parts.push(resultCell('B (mean)', report.Bmean != null ? `${formatCm1(report.Bmean)} cm⁻¹` : '—',
         report.Bspread != null ? `± ${formatCm1(report.Bspread)}` : null));
-    parts.push(resultCell('β (nephelauxetic)', ctx.beta != null ? ctx.beta.toFixed(3) : '—', ctx.ionLabel ? null : 'select an ion'));
+    parts.push(resultCell('<span class="sym">β</span> (nephelauxetic)', ctx.beta != null ? ctx.beta.toFixed(3) : '—', ctx.ionLabel ? null : 'select an ion'));
     parts.push(resultCell('Δo / B', report.x != null ? report.x.toFixed(3) : '—'));
     parts.push(resultCell('Branch', ctx.branchLabel));
     parts.push('</div>');
