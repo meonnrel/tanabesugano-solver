@@ -1,50 +1,26 @@
-# Tanabe–Sugano Solver
+# Tanabe-Sugano Solver
 
-Feed it a couple of UV-Vis peaks, get back Δo, B, and β for octahedral d²–d⁸ metal centres.
-Only Laporte-forbidden, spin-allowed transitions — because those are the only ones you'd
-actually assign a Δo to.
+A web app for working out Delta-O, the Racah parameter B, and beta for octahedral d2-d8
+metal centers from observed UV-Vis band positions (only considers Laporte-forbidden,
+spin-allowed transitions)
 
-Sibling project to [MSDS Generator](https://github.com/meonnrel/msds-generator), same look.
+Tanabe-Sugano data comes from the CAMMAG spreadsheets at
+[UWI Mona](http://wwwchem.uwimona.edu.jm/courses/Tanabe-Sugano/TSspread.html).
 
 ## Features
 
-- d²–d⁸, high spin and low spin (where a crossover actually exists)
-- Type peaks in cm⁻¹, nm, eV, kK, THz, kJ/mol, whatever — converted under the hood
-- Interactive Tanabe–Sugano diagram with a draggable fit cursor + Δo/B and B sliders
-- Solves for Δo, Racah B (least-squares and mean), and β against a small free-ion table
-- Flags non-ascending band assignments and near-tied alternatives instead of guessing
-- CSV / clipboard / print export
-- Zero dependencies, no build step — just static files
+- Supports d2 to d8 electron configurations, including high-spin and low-spin cases where applicable
+- Enter absorption peaks in different units such as cm-1, nm, eV, kJ/mol, and more. Values are automatically converted
+- Interactive Tanabe-Sugano diagram with adjustable fitting controls
+- Estimates Delta-O, Racah parameter B, and nephelauxetic ratio beta from input peaks
+- Tests different possible peak assignments and warns when results are uncertain
+- Export results as CSV, copy to clipboard, or print
+- Runs directly in the browser with no installation or setup required
 
-## Caveats
+## Limitations
 
-- d⁵ high spin has zero spin-allowed d–d transitions — that's chemistry, not a bug
-- d⁴/d⁶ high spin only give you Δo (one band, can't separate B from it)
-- Low-spin bands past the crossover are capped to the lowest few, some configs (d⁴, d⁵, d⁷ LS)
-  are rarely truly octahedral in practice — treat those fits as approximate
-- Free-ion B values are typical textbook numbers, not pinned to one source — β is a ballpark
-- No spin-orbit coupling, no tetrahedral/low-symmetry fields, no charge-transfer modeling
-
-## Running locally
-
-Static site, needs an actual HTTP server (not `file://`) so `fetch()` can load the data:
-
-```bash
-npx serve .
-```
-
-or, no Node required:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/serve.ps1
-```
-
-## Regenerating the data
-
-`tools/extract.ps1` re-parses the source CAMMAG `.xlsm` workbooks into `data/*.json`. Only
-needed if the source workbooks change — see [PROJECT_OUTLINE.md](PROJECT_OUTLINE.md) for the
-gory details on what's in them.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+- d5 high-spin complexes have no spin-allowed d-d transitions, so fitting cannot be performed from these bands
+- Some electron configurations only provide enough information to estimate Delta-O, not both Delta-O and B
+- Some low-spin cases may give less reliable results depending on the electron configuration
+- Free-ion B values are approximate textbook values, so calculated beta values should be treated as estimates
+- Does not account for effects such as spin-orbit coupling, tetrahedral complexes, or charge-transfer transitions
