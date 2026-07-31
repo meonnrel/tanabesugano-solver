@@ -25,7 +25,7 @@
         <header class="navbar">
             <div class="brand-text">
                 <h1>Tanabe&ndash;Sugano Solver</h1>
-                <p>Δo, B and β from your UV-Vis peaks &mdash; octahedral d²&ndash;d⁸</p>
+                <p>Data adapted from <a href="http://wwwchem.uwimona.edu.jm/courses/Tanabe-Sugano/TSspread.html" target="_blank" rel="noopener">CAMMAG</a> (University of the West Indies, Mona)</p>
             </div>
             <div class="nav-actions">
                 <a href="https://github.com/meonnrel" target="_blank" rel="noopener" class="btn-icon" title="GitHub">
@@ -40,25 +40,27 @@
             <!-- Left Panel -->
             <section class="panel-card left-panel">
 
-                <div class="form-group">
-                    <label for="configSelect">Configuration</label>
-                    <select id="configSelect" class="input-control">
-                        <option value="2">d² (e.g. V³⁺)</option>
-                        <option value="3">d³ (e.g. Cr³⁺)</option>
-                        <option value="4">d⁴ (e.g. Cr²⁺, Mn³⁺)</option>
-                        <option value="5">d⁵ (e.g. Mn²⁺, Fe³⁺)</option>
-                        <option value="6">d⁶ (e.g. Fe²⁺, Co³⁺)</option>
-                        <option value="7">d⁷ (e.g. Co²⁺)</option>
-                        <option value="8">d⁸ (e.g. Ni²⁺)</option>
-                    </select>
-                </div>
+                <div class="config-row">
+                    <div class="form-group">
+                        <label for="configSelect">Configuration</label>
+                        <select id="configSelect" class="input-control">
+                            <option value="2">d&sup2;</option>
+                            <option value="3">d&sup3;</option>
+                            <option value="4">d&#8308;</option>
+                            <option value="5">d&#8309;</option>
+                            <option value="6">d&#8310;</option>
+                            <option value="7">d&#8311;</option>
+                            <option value="8">d&#8312;</option>
+                        </select>
+                    </div>
 
-                <div class="form-group spin-branch-group" id="spinBranchGroup">
-                    <label>Spin state</label>
-                    <div class="radio-row" id="spinBranchRadios">
-                        <label class="radio-pill"><input type="radio" name="spinBranch" value="high" checked> High spin</label>
-                        <label class="radio-pill"><input type="radio" name="spinBranch" value="low"> Low spin</label>
-                        <label class="radio-pill"><input type="radio" name="spinBranch" value="auto"> Auto</label>
+                    <div class="form-group" id="spinBranchGroup">
+                        <label for="spinBranchSelect">Spin state</label>
+                        <select id="spinBranchSelect" class="input-control">
+                            <option value="high" selected>High spin</option>
+                            <option value="low">Low spin</option>
+                            <option value="auto">Auto</option>
+                        </select>
                     </div>
                 </div>
 
@@ -127,9 +129,7 @@
                 </div>
 
                 <div class="export-btns results-export-btns">
-                    <button type="button" class="btn-export" id="btnExportCsv"><i class="fas fa-file-csv"></i> CSV</button>
-                    <button type="button" class="btn-export" id="btnCopyClipboard"><i class="fas fa-copy"></i> Copy</button>
-                    <button type="button" class="btn-export" id="btnPrint"><i class="fas fa-print"></i> Print</button>
+                    <button type="button" class="btn-export" id="btnDownloadImage"><i class="fas fa-image"></i> Download image</button>
                 </div>
 
                 <div class="footnotes" id="footnotes"></div>

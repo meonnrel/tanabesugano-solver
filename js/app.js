@@ -3,7 +3,7 @@ import { loadConfig, getCurve, getBands, hasBranch, xRangeForBranch } from './di
 import { ionsForConfig, FREE_ION_B_NOTE } from './ions.js';
 import { solve, buildReport, evaluateLsqAt } from './solver.js';
 import { TSChart } from './chart.js';
-import { exportToCsv, copyReportToClipboard, buildFootnoteLines } from './export.js';
+import { buildFootnoteLines, downloadChartAsImage } from './export.js';
 
 const CONFIG_NOTES = {
     2: { none: 'd² has no spin crossover in Oh — high spin only.' },
@@ -135,20 +135,13 @@ function updateConfigNote() {
 
 function updateSpinBranchAvailability() {
     const cfg = state.cfg;
-    const radios = [...document.querySelectorAll('input[name="spinBranch"]')];
     const lsAvailable = hasBranch(cfg, 'low');
-    for (const r of radios) {
-        const pill = r.closest('.radio-pill');
-        if (r.value === 'low' || r.value === 'auto') {
-            const disabled = !lsAvailable;
-            r.disabled = disabled;
-            pill.classList.toggle('disabled', disabled);
-            if (disabled && r.checked) { r.checked = false; }
-        }
+    for (const opt of el.spinBranchSelect.options) {
+        if (opt.value === 'low' || opt.value === 'auto') opt.disabled = !lsAvailable;
     }
     if (!lsAvailable && (state.branchPref === 'low' || state.branchPref === 'auto')) {
         state.branchPref = 'high';
-        document.querySelector('input[name="spinBranch"][value="high"]').checked = true;
+        el.spinBranchSelect.value = 'high';
     }
 }
 
@@ -253,9 +246,6 @@ function runSolve() {
     }
 
     state.effectiveBranch = chosen.branch;
-    document.querySelectorAll('input[name="spinBranch"]').forEach(r => {
-        if (r.value === state.branchPref) r.checked = true;
-    });
 
     state.sliderMode = 'fit';
     document.querySelectorAll('input[name="sliderMode"]').forEach(r => { r.checked = r.value === 'fit'; });
@@ -440,21 +430,18 @@ function renderExplorePreview() {
 function bindEvents() {
     el.configSelect.addEventListener('change', onConfigChange);
 
-    document.querySelectorAll('input[name="spinBranch"]').forEach(r => {
-        r.addEventListener('change', () => {
-            if (!r.checked) return;
-            state.branchPref = r.value;
-            state.effectiveBranch = r.value === 'low' ? 'low' : 'high';
-            updateConfigNote();
-            resetBandRowsForBranch(state.effectiveBranch);
-            state.chart.setConfig(state.cfg, state.effectiveBranch);
-            const [xlo, xhi] = xRangeForBranch(state.cfg, state.effectiveBranch) || [0, state.cfg.xMax];
-            el.xSlider.min = xlo; el.xSlider.max = xhi;
-            el.xSlider.value = (xlo + xhi) / 2;
-            state.chart.setCursorX(parseFloat(el.xSlider.value));
-            updateSliderLabels();
-            resetResultsPanel();
-        });
+    el.spinBranchSelect.addEventListener('change', () => {
+        state.branchPref = el.spinBranchSelect.value;
+        state.effectiveBranch = state.branchPref === 'low' ? 'low' : 'high';
+        updateConfigNote();
+        resetBandRowsForBranch(state.effectiveBranch);
+        state.chart.setConfig(state.cfg, state.effectiveBranch);
+        const [xlo, xhi] = xRangeForBranch(state.cfg, state.effectiveBranch) || [0, state.cfg.xMax];
+        el.xSlider.min = xlo; el.xSlider.max = xhi;
+        el.xSlider.value = (xlo + xhi) / 2;
+        state.chart.setCursorX(parseFloat(el.xSlider.value));
+        updateSliderLabels();
+        resetResultsPanel();
     });
 
     el.btnAddBand.addEventListener('click', () => el.bandsList.appendChild(createBandRow()));
@@ -476,17 +463,13 @@ function bindEvents() {
     el.xSlider.addEventListener('input', () => { updateSliderLabels(); if (state.sliderMode === 'explore') renderExplorePreview(); });
     el.bSlider.addEventListener('input', () => { updateSliderLabels(); if (state.sliderMode === 'explore') renderExplorePreview(); });
 
-    el.btnExportCsv.addEventListener('click', () => {
-        if (!state.lastReport) { showToast('Solve first, then export.', 'error'); return; }
-        exportToCsv(state.lastReport, state.lastCtx);
-        showToast('CSV downloaded.', 'success');
+    el.btnDownloadImage.addEventListener('click', async () => {
+        if (!state.cfg) return;
+        const branchTag = state.effectiveBranch === 'low' ? 'lowspin' : 'highspin';
+        const filename = `tanabe-sugano-d${state.n}-${branchTag}.png`;
+        try { await downloadChartAsImage(state.chart, filename); showToast('Image downloaded.', 'success'); }
+        catch { showToast('Could not export the diagram as an image.', 'error'); }
     });
-    el.btnCopyClipboard.addEventListener('click', async () => {
-        if (!state.lastReport) { showToast('Solve first, then copy.', 'error'); return; }
-        try { await copyReportToClipboard(state.lastReport, state.lastCtx); showToast('Copied to clipboard.', 'success'); }
-        catch { showToast('Clipboard copy failed.', 'error'); }
-    });
-    el.btnPrint.addEventListener('click', () => window.print());
 
     state.chart.onCursorDrag = (x) => {
         if (state.sliderMode !== 'fit' || !state.lastSolve || state.lastSolve.mode === 'identity') return;
@@ -506,7 +489,7 @@ function bindEvents() {
 async function init() {
     el = {
         configSelect: $('configSelect'),
-        spinBranchGroup: $('spinBranchGroup'),
+        spinBranchSelect: $('spinBranchSelect'),
         configNote: $('configNote'),
         ionSelect: $('ionSelect'),
         bandsList: $('bandsList'),
@@ -520,9 +503,7 @@ async function init() {
         bSlider: $('bSlider'), bSliderValue: $('bSliderValue'),
         resultsPanel: $('resultsPanel'),
         footnotes: $('footnotes'),
-        btnExportCsv: $('btnExportCsv'),
-        btnCopyClipboard: $('btnCopyClipboard'),
-        btnPrint: $('btnPrint'),
+        btnDownloadImage: $('btnDownloadImage'),
         toastContainer: $('toastContainer')
     };
 

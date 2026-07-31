@@ -15,14 +15,39 @@
     --rule-crossover:  #7a6a9a;
 }
 
+/* ---- Navbar subtitle link ---- */
+.brand-text p a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.brand-text p a:hover { color: var(--text-primary); }
+
+/* ---- Vertical rhythm between stacked form groups (styles.css only spaces
+   the single-field .doc-options-grid case; this page stacks several) ---- */
+.left-panel > .form-group,
+.left-panel > .config-row,
+.left-panel > .info-box {
+    margin-bottom: 20px;
+}
+
+.left-panel > .action-bar { margin-top: 22px; }
+
+.config-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
+}
+
 /* ---- Info / warning box ---- */
 .info-box {
     background: var(--purple-light);
     border: 2px solid var(--border);
     color: var(--text-secondary);
-    padding: 10px 12px;
+    padding: 14px 16px;
     font-size: 0.82rem;
-    line-height: 1.4;
+    line-height: 1.5;
 }
 
 .info-box.warn {
@@ -33,20 +58,20 @@
 
 .info-box strong { color: var(--text-primary); }
 
-/* ---- Radio pills (spin state, slider mode) ---- */
+/* ---- Radio pills (Fit / Explore slider mode) ---- */
 .radio-row {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
 .radio-pill {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 7px;
     background: var(--bg-surface);
     border: 2px solid var(--border);
-    padding: 6px 10px;
+    padding: 9px 14px;
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
@@ -61,37 +86,31 @@
 
 .radio-pill input { accent-color: var(--purple-dark); cursor: pointer; }
 
-.radio-pill.small { padding: 4px 8px; font-size: 0.76rem; }
-
-.radio-pill.disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    pointer-events: none;
-}
+.radio-pill.small { padding: 7px 12px; font-size: 0.76rem; }
 
 /* ---- Bands list ---- */
 .bands-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 14px;
 }
 
 .band-row {
     display: grid;
-    grid-template-columns: 1fr 100px auto;
-    gap: 8px;
+    grid-template-columns: 1fr 112px auto;
+    gap: 10px;
     align-items: center;
 }
 
-.band-row .input-control { padding: 8px 10px; font-size: 0.86rem; }
+.band-row .input-control { padding: 10px 12px; font-size: 0.86rem; }
 
 .btn-remove-band {
     background: transparent;
     border: none;
     color: var(--text-muted);
     cursor: pointer;
-    padding: 6px 8px;
+    padding: 8px 10px;
     transition: var(--transition);
 }
 
@@ -103,15 +122,15 @@
 .chart-toolbar {
     display: flex;
     justify-content: flex-end;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
 .chart-container {
     background: var(--bg-panel);
     border: 2px solid var(--border);
-    padding: 6px;
+    padding: 16px;
     box-shadow: 3px 3px 0px var(--border);
-    margin-bottom: 16px;
+    margin-bottom: 20px;
 }
 
 .ts-chart-svg { display: block; width: 100%; height: auto; touch-action: none; }
@@ -126,15 +145,15 @@
 .sliders-block {
     background: var(--bg-surface);
     border: 2px solid var(--border);
-    padding: 12px 14px;
-    margin-bottom: 16px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
 }
 
 .slider-mode-row {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 10px;
+    margin-bottom: 16px;
 }
 
 .slider-mode-label {
@@ -147,11 +166,13 @@
 
 .slider-row {
     display: grid;
-    grid-template-columns: 60px 1fr 90px;
+    grid-template-columns: 64px 1fr 96px;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 6px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
+
+.slider-row:last-child { margin-bottom: 0; }
 
 .slider-row label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
 
@@ -172,16 +193,16 @@
 .results-panel {
     background: var(--bg-panel);
     border: 2px solid var(--border);
-    padding: 16px;
-    margin-bottom: 12px;
+    padding: 22px;
+    margin-bottom: 16px;
     min-height: 120px;
 }
 
 .result-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px 16px;
-    margin-bottom: 14px;
+    gap: 16px 24px;
+    margin-bottom: 20px;
 }
 
 .result-cell .result-label {
@@ -195,23 +216,25 @@
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--purple-dark);
+    margin-top: 2px;
 }
 
 .result-cell .result-sub {
     font-size: 0.74rem;
     color: var(--text-muted);
+    margin-top: 2px;
 }
 
 .transitions-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.82rem;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .transitions-table th, .transitions-table td {
     border: 1px solid #c0b0d8;
-    padding: 6px 8px;
+    padding: 10px 12px;
     text-align: right;
 }
 
@@ -233,11 +256,11 @@
     align-items: center;
     font-size: 0.82rem;
     color: var(--text-secondary);
-    margin-bottom: 4px;
+    margin-bottom: 8px;
 }
 
 .verdict-badge {
-    padding: 2px 8px;
+    padding: 4px 10px;
     font-weight: 700;
     font-size: 0.75rem;
     border: 1px solid var(--border);
@@ -252,10 +275,10 @@
     background: #fdf1de;
     border: 2px solid #d99a3d;
     color: #6b4a10;
-    padding: 10px 12px;
+    padding: 14px 16px;
     font-size: 0.82rem;
-    margin-bottom: 12px;
-    line-height: 1.4;
+    margin-bottom: 16px;
+    line-height: 1.5;
 }
 
 .reorder-banner .link-btn {
@@ -271,32 +294,33 @@
 
 .alternatives-block {
     border-top: 1px dashed var(--border);
-    padding-top: 8px;
-    margin-top: 8px;
+    padding-top: 14px;
+    margin-top: 14px;
     font-size: 0.8rem;
     color: var(--text-secondary);
 }
 
-.alternatives-block ul { list-style: none; margin-top: 4px; }
-.alternatives-block li { padding: 3px 0; }
+.alternatives-block ul { list-style: none; margin-top: 8px; }
+.alternatives-block li { padding: 5px 0; }
 
-.results-export-btns { margin-bottom: 14px; }
+.results-export-btns { margin-bottom: 18px; }
 
 /* ---- Footnotes ---- */
 .footnotes {
     border-top: 1px dashed var(--border);
-    padding-top: 10px;
+    padding-top: 14px;
     font-size: 0.74rem;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
-.footnotes p { margin-bottom: 3px; }
+.footnotes p { margin-bottom: 5px; }
 
 @media (max-width: 640px) {
-    .band-row { grid-template-columns: 1fr 88px auto; }
+    .config-row { grid-template-columns: 1fr; gap: 20px; }
+    .band-row { grid-template-columns: 1fr 96px auto; }
     .result-grid { grid-template-columns: 1fr; }
-    .slider-row { grid-template-columns: 52px 1fr 70px; }
+    .slider-row { grid-template-columns: 56px 1fr 76px; }
 }
 
 @media print {
